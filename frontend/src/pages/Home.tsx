@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Sparkles, ShieldCheck, Truck, RefreshCw, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, Sparkles, ShieldCheck, Truck, RefreshCw, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
 import { Marquee } from "@/components/ui/3d-testimonails";
@@ -11,7 +11,6 @@ import { ProductCard } from "@/components/ProductCard";
 import { products } from "@/lib/products";
 
 // Visual assets imports
-import heroHeadphones from "@/assets/hero_headphones.png";
 import promoManShopping from "@/assets/promo_man_shopping.png";
 import headphones from "@/assets/product-headphones.jpg";
 import bag from "@/assets/product-bag.jpg";
@@ -110,9 +109,6 @@ function Hero() {
     }, 3000);
     return () => clearInterval(timer);
   }, []);
-
-  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-  const prevSlide = () => setCurrentSlide((prev) => (prev === 0 ? heroSlides.length - 1 : prev - 1));
 
   return (
     <section className="relative w-full bg-slate-50 select-none pb-3 sm:pb-0 lg:pb-0">
