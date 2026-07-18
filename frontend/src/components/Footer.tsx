@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Smartphone, ShieldCheck, RefreshCw } from "lucide-react";
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -38,72 +38,87 @@ function YoutubeIcon({ className }: { className?: string }) {
 
 export function Footer() {
   return (
-    <footer className="relative mt-24 bg-[#0b1024] text-white overflow-hidden">
-      <div className="absolute -top-32 left-1/4 h-72 w-72 rounded-full bg-primary/25 blur-3xl" />
-      <div className="absolute bottom-0 right-1/3 h-72 w-72 rounded-full bg-accent/25 blur-3xl" />
-
-      <div className="relative mx-auto max-w-7xl px-6 pt-20 pb-10">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr] mb-16">
+    <footer className="bg-slate-50 border-t border-slate-200 mt-12">
+      {/* Top Banner (Features / Trust) */}
+      <div className="mx-auto max-w-7xl px-6 py-10 border-b border-slate-200 flex flex-col sm:flex-row justify-center items-center gap-10 sm:gap-20">
+        <div className="flex items-start gap-4">
+          <ShieldCheck className="h-10 w-10 text-emerald-600 stroke-[1.5]" />
           <div>
-            <div className="flex items-center gap-2 mb-5">
-              <div className="h-10 w-10 rounded-xl bg-gradient-primary grid place-items-center shadow-glow">
-                <span className="font-display font-black text-white text-lg">N</span>
-              </div>
-              <span className="font-display font-black text-2xl">NEXORA</span>
+            <h4 className="font-bold text-slate-800"><span className="text-emerald-600">100% ORIGINAL</span> guarantee</h4>
+            <p className="text-sm text-slate-500 mt-1">for all products at nexora.com</p>
+          </div>
+        </div>
+        <div className="flex items-start gap-4">
+          <RefreshCw className="h-10 w-10 text-blue-600 stroke-[1.5]" />
+          <div>
+            <h4 className="font-bold text-slate-800"><span className="text-blue-600">Return within 14days</span></h4>
+            <p className="text-sm text-slate-500 mt-1">of receiving your order</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Links */}
+      <div className="mx-auto max-w-7xl px-6 py-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div>
+            <h4 className="font-bold text-slate-900 mb-4 uppercase text-xs tracking-wider">Online Shopping</h4>
+            <ul className="space-y-3 text-sm text-slate-600">
+              <li><Link to="/shop" className="hover:text-slate-900 font-medium">Men</Link></li>
+              <li><Link to="/shop" className="hover:text-slate-900 font-medium">Women</Link></li>
+              <li><Link to="/shop" className="hover:text-slate-900 font-medium">Kids</Link></li>
+              <li><Link to="/shop" className="hover:text-slate-900 font-medium">Home & Living</Link></li>
+              <li><Link to="/shop" className="hover:text-slate-900 font-medium">Beauty</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-bold text-slate-900 mb-4 uppercase text-xs tracking-wider">Useful Links</h4>
+            <ul className="space-y-3 text-sm text-slate-600">
+              <li><Link to="/contact" className="hover:text-slate-900 font-medium">Contact Us</Link></li>
+              <li><Link to="/faq" className="hover:text-slate-900 font-medium">FAQ</Link></li>
+              <li><Link to="/terms" className="hover:text-slate-900 font-medium">T&C</Link></li>
+              <li><Link to="/terms" className="hover:text-slate-900 font-medium">Terms Of Use</Link></li>
+              <li><Link to="/track" className="hover:text-slate-900 font-medium">Track Orders</Link></li>
+              <li><Link to="/shipping" className="hover:text-slate-900 font-medium">Shipping</Link></li>
+              <li><Link to="/cancel" className="hover:text-slate-900 font-medium">Cancellation</Link></li>
+              <li><Link to="/returns" className="hover:text-slate-900 font-medium">Returns</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-bold text-slate-900 mb-4 uppercase text-xs tracking-wider">Keep in touch</h4>
+            <div className="flex gap-4">
+              <a href="#" className="text-slate-400 hover:text-blue-600 transition-colors"><FacebookIcon className="h-6 w-6" /></a>
+              <a href="#" className="text-slate-400 hover:text-sky-500 transition-colors"><TwitterIcon className="h-6 w-6" /></a>
+              <a href="#" className="text-slate-400 hover:text-pink-600 transition-colors"><InstagramIcon className="h-6 w-6" /></a>
+              <a href="#" className="text-slate-400 hover:text-red-600 transition-colors"><YoutubeIcon className="h-6 w-6" /></a>
             </div>
-            <p className="text-white/60 text-sm leading-relaxed max-w-sm">
-              A curated marketplace for the world's most iconic design. Handpicked pieces, delivered in signature Nexora packaging.
+          </div>
+          
+          <div>
+            <Link to="/" className="flex items-center gap-2 mb-4">
+               <img src="/NexoraLogo.png" alt="Nexora" className="h-12 w-12 object-contain" />
+               <span className="font-display font-black text-2xl tracking-tight text-slate-900 -ml-1">Nexora</span>
+            </Link>
+            <p className="text-sm text-slate-500 leading-relaxed">
+              India's ultimate destination for premium fashion and lifestyle. Discover carefully curated pieces from top brands globally.
             </p>
-            <div className="mt-6 flex gap-3">
-              {[InstagramIcon, TwitterIcon, FacebookIcon, YoutubeIcon].map((Icon, i) => (
-                <a key={i} href="#" className="h-10 w-10 grid place-items-center rounded-full glass-dark hover:bg-white/10 transition">
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
           </div>
-
-          {[
-            { title: "Discover", links: ["New Arrivals", "Best Sellers", "Timepieces", "Couture", "Fragrance"] },
-            { title: "Support", links: ["Contact", "Shipping", "Returns", "Size Guide", "FAQ"] },
-            { title: "Company", links: ["About", "Ateliers", "Careers", "Press", "Sustainability"] },
-          ].map((col) => (
-            <div key={col.title}>
-              <h4 className="font-display font-semibold mb-4 text-white">{col.title}</h4>
-              <ul className="space-y-3">
-                {col.links.map((l) => (
-                  <li key={l}>
-                    <Link to="/shop" className="text-sm text-white/60 hover:text-white transition">{l}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
         </div>
+      </div>
 
-        <div className="rounded-3xl glass-dark p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <h3 className="font-display text-2xl md:text-3xl font-bold">Join the Nexora Circle</h3>
-            <p className="text-white/60 text-sm mt-2">First access to drops, private events, and editorial stories.</p>
-          </div>
-          <form className="flex w-full md:w-auto gap-2" onSubmit={(e) => e.preventDefault()}>
-            <input
-              placeholder="your@email.com"
-              className="flex-1 md:w-72 rounded-full px-5 py-3 bg-white/10 border border-white/15 text-sm placeholder:text-white/40 outline-none focus:ring-2 focus:ring-accent/60"
-            />
-            <button className="rounded-full bg-gradient-accent px-5 py-3 text-sm font-semibold flex items-center gap-2 hover:shadow-glow transition-all">
-              Subscribe <ArrowRight className="h-4 w-4" />
-            </button>
-          </form>
-        </div>
-
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/50">
-          <p>© {new Date().getFullYear()} NEXORA Maison. All rights reserved.</p>
-          <div className="flex gap-6">
-            <a href="#">Privacy</a>
-            <a href="#">Terms</a>
-            <a href="#">Cookies</a>
-            <a href="#">Accessibility</a>
+      {/* Bottom Legal/Payment Strip */}
+      <div className="bg-white border-t border-slate-200 py-6">
+        <div className="mx-auto max-w-7xl px-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-xs font-bold text-slate-500">
+            © {new Date().getFullYear()} www.nexora.com. All rights reserved.
+          </p>
+          <div className="flex items-center gap-3">
+             <span className="text-xs font-bold text-slate-400 uppercase tracking-widest mr-2">100% Secure</span>
+             <div className="h-8 w-12 bg-slate-100 rounded border border-slate-200 grid place-items-center text-[10px] font-black text-slate-600">VISA</div>
+             <div className="h-8 w-12 bg-slate-100 rounded border border-slate-200 grid place-items-center text-[10px] font-black text-slate-600">MC</div>
+             <div className="h-8 w-12 bg-slate-100 rounded border border-slate-200 grid place-items-center text-[10px] font-black text-slate-600">RUPAY</div>
+             <div className="h-8 w-12 bg-slate-100 rounded border border-slate-200 grid place-items-center text-[10px] font-black text-slate-600">UPI</div>
           </div>
         </div>
       </div>
