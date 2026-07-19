@@ -1,0 +1,55 @@
+﻿{
+    "success":  true,
+    "message":  "Products fetched successfully",
+    "data":  [
+                 {
+                     "_id":  "6a5ca93663c73d4a7dd775a9",
+                     "name":  "Apple iPhone 15 Pro",
+                     "description":  "Discover the power of the Apple iPhone 15 Pro, engineered with premium materials and cutting-edge technology for exceptional performance. Built with a lightweight yet durable titanium design, the iPhone 15 Pro features a stunning 6.1-inch Super Retina XDR OLED display with ProMotion technology, delivering ultra-smooth scrolling and vibrant visuals.\r\n\r\nPowered by the advanced A17 Pro chip, the iPhone 15 Pro delivers next-level speed, enhanced graphics performance, and incredible efficiency for gaming, content creation, and multitasking. Capture professional-quality photos and videos with the versatile Pro camera system, featuring a 48MP Main camera, 12MP Ultra Wide camera, and 12MP Telephoto camera with optical zoom for incredible detail in every shot.\r\n\r\nEnjoy USB-C connectivity for faster data transfer and convenient charging, customizable Action Button functionality, Face ID security, all-day battery life, and IP68 water and dust resistance. Running on iOS, the iPhone 15 Pro provides a seamless, secure, and intelligent smartphone experience.\r\n\r\nKey Features\r\n6.1-inch Super Retina XDR OLED display\r\nProMotion technology with adaptive refresh rate up to 120Hz\r\nDurable and lightweight titanium design\r\nPowerful A17 Pro chip\r\n48MP Main + 12MP Ultra Wide + 12MP Telephoto Pro camera system\r\nUp to 3x optical zoom\r\n12MP TrueDepth front camera\r\nCustomizable Action Button\r\nUSB-C charging and high-speed data transfer\r\nFace ID security\r\nIP68 water and dust resistance\r\n5G connectivity\r\nAvailable in 128GB, 256GB, 512GB, and 1TB storage options\r\nAvailable in Black Titanium, White Titanium, Blue Titanium, and Natural Titanium\r\n\r\nThe Apple iPhone 15 Pro is designed for users who demand professional-grade performance, advanced photography, and premium craftsmanship in a compact flagship smartphone.",
+                     "price":  1900,
+                     "discountPrice":  100900,
+                     "category":  "mobiles",
+                     "brand":  "Apple",
+                     "stock":  20,
+                     "images":  [
+                                    "https://res.cloudinary.com/zlxjeaeo/image/upload/v1784457526/ecommerce_products/bnpba6riagzteajukd3o.jpg"
+                                ],
+                     "ratings":  4,
+                     "numReviews":  10000,
+                     "tags":  [
+                                  "Apple",
+                                  "iPhone 15 Pro",
+                                  "Apple iPhone",
+                                  "Smartphone",
+                                  "5G Phone",
+                                  "A17 Pro",
+                                  "Titanium",
+                                  "iOS",
+                                  "Dynamic Island",
+                                  "ProMotion",
+                                  "OLED Display",
+                                  "48MP Camera",
+                                  "Triple Camera",
+                                  "Face ID",
+                                  "USB-C",
+                                  "Premium Smartphone",
+                                  "Mobile Phone",
+                                  "Apple Mobile",
+                                  "128GB",
+                                  "256GB",
+                                  "512GB",
+                                  "1TB"
+                              ],
+                     "isFeatured":  false,
+                     "createdAt":  "2026-07-19T10:38:46.362Z",
+                     "updatedAt":  "2026-07-19T11:48:23.422Z",
+                     "__v":  0,
+                     "specs":  {
+                                   "Battery":  "5000 mAH",
+                                   "RAM":  "12 GB",
+                                   "Camera":  "13 mp",
+                                   "Storage":  "128 GB"
+                               }
+                 }
+             ]
+}

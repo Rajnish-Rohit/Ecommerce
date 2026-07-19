@@ -14,7 +14,7 @@ import { motion, AnimatePresence } from "framer-motion";
 // Mega Menu Category Items
 const megaMenuCategories = [
   { label: "Fashion", icon: Shirt, desc: "Trending apparel & couture", to: "/shop" },
-  { label: "Mobiles", icon: Smartphone, desc: "Flagship smartphones & gadgets", to: "/shop" },
+  { label: "Mobiles", icon: Smartphone, desc: "Flagship smartphones & gadgets", to: "/mobiles" },
   { label: "Electronics", icon: Laptop, desc: "Audio, laptops & smart devices", to: "/shop" },
   { label: "Beauty", icon: Sparkle, desc: "Skincare, cosmetics & fragrances", to: "/shop" },
   { label: "Home", icon: Tv, desc: "Appliances & home automation", to: "/shop" },

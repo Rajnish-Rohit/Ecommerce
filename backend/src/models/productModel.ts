@@ -13,6 +13,7 @@ export interface IProduct extends Document {
     numReviews: number;
     tags: string[];
     isFeatured: boolean;
+    specs?: Record<string, string>;
     createdAt: Date;
     updatedAt: Date;
 }
@@ -81,6 +82,10 @@ const productSchema = new Schema<IProduct>({
     isFeatured: {
         type: Boolean,
         default: false
+    },
+    specs: {
+        type: Schema.Types.Mixed,
+        default: {}
     }
 }, {
     timestamps: true

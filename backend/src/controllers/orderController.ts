@@ -3,7 +3,7 @@ import { createOrderService, getUserOrdersService } from "../services/orderServi
 
 // POST /api/v1/orders
 const placeOrder = async (req: Request, res: Response): Promise<void> => {
-    const { shippingAddress } = req.body;
+    const { shippingAddress, items } = req.body;
 
     if (!shippingAddress || !shippingAddress.address || !shippingAddress.city) {
         res.status(400).json({ success: false, message: "Complete shipping address is required" });
@@ -11,8 +11,8 @@ const placeOrder = async (req: Request, res: Response): Promise<void> => {
     }
 
     try {
-        const userId = (req.user as any).id;
-        const order = await createOrderService(userId, shippingAddress);
+        const userId = req.user ? (req.user as any).id : null;
+        const order = await createOrderService(userId, shippingAddress, items);
 
         res.status(201).json({
             success: true,

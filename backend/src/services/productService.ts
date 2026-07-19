@@ -12,7 +12,21 @@ const createProductService = async (productData: Partial<IProduct>): Promise<IPr
     return newProduct;
 };
 
+// Service to Update Product
+const updateProductService = async (id: string, productData: Partial<IProduct>): Promise<IProduct | null> => {
+    const updatedProduct = await Product.findByIdAndUpdate(id, productData, { returnDocument: 'after' });
+    return updatedProduct;
+};
+
+// Service to Delete Product
+const deleteProductService = async (id: string): Promise<IProduct | null> => {
+    const deletedProduct = await Product.findByIdAndDelete(id);
+    return deletedProduct;
+};
+
 export {
     getAllProductsService,
-    createProductService
+    createProductService,
+    updateProductService,
+    deleteProductService
 }

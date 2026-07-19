@@ -13,6 +13,7 @@ import { Login } from "./pages/Login";
 import { Register } from "./pages/Register";
 import { IconPreloader } from "./components/IconPreloader";
 import { useState } from "react";
+import { Mobiles } from "./pages/Mobiles";
 
 function App() {
   const [showPreloader, setShowPreloader] = useState(true);
@@ -24,6 +25,8 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/shop" element={<Shop />} />
+          <Route path="/mobiles" element={<Mobiles />} />
+          <Route path="/electronics" element={<Mobiles />} />
           <Route path="/about" element={<AboutUs />} />
           <Route path="/product/:id" element={<ProductDetails />} />
           <Route path="/cart" element={<Cart />} />

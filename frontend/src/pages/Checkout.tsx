@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 import {
   clearCart,
   selectCartItems,
@@ -9,6 +9,8 @@ import {
   selectCartTax,
   selectCartTotal,
 } from "@/redux/slice/cartSlice";
+import { useAppDispatch } from "@/redux/hooks";
+import { placeOrderThunk } from "@/redux/thunk/orderThunk";
 import { Check, CreditCard, Truck, MapPin, ClipboardCheck, ArrowRight, ArrowLeft } from "lucide-react";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
@@ -22,7 +24,7 @@ const steps = [
 
 export function Checkout() {
   const [step, setStep] = useState(0);
-  const dispatch = useDispatch();
+  const dispatch = useAppDispatch();
   const items = useSelector(selectCartItems);
   const subtotal = useSelector(selectCartSubtotal);
   const tax = useSelector(selectCartTax);
@@ -56,13 +58,33 @@ export function Checkout() {
     zip: "W1S 4QA",
   });
 
-  const handlePlaceOrder = () => {
-    toast.success("Order Placed Successfully!", {
-      description: `Thank you for shopping at NEXORA. Confirmation sent to your email.`,
-      duration: 5000,
-    });
-    dispatch(clearCart());
-    setStep(4); // Success step
+  const handlePlaceOrder = async () => {
+    try {
+      const shippingAddress = {
+        address: addressData.address,
+        city: addressData.city,
+        postalCode: addressData.postalCode,
+        country: addressData.country
+      };
+
+      const resultAction = await dispatch(placeOrderThunk({
+        shippingAddress,
+        items
+      }));
+
+      if (placeOrderThunk.fulfilled.match(resultAction)) {
+        toast.success("Order Placed Successfully!", {
+          description: `Thank you for shopping at NEXORA. Confirmation sent to your email.`,
+          duration: 5000,
+        });
+        dispatch(clearCart());
+        setStep(4); // Success step
+      } else {
+        throw new Error(resultAction.payload as string || "Failed to place order");
+      }
+    } catch (error: any) {
+      toast.error(error.message || "Failed to place order. Please try again.");
+    }
   };
 
   const handleInputChange = (field: string, val: string, type: "address" | "payment") => {
