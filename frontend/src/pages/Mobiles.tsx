@@ -32,7 +32,7 @@ const heroSlides = [
     id: 2,
     title: "Galaxy S24 Ultra",
     subtitle: "Galaxy AI is here. Unleash new ways to create and connect.",
-    image: "https://images.unsplash.com/photo-1598327105666-5b89351cb315?q=80&w=1200&auto=format&fit=crop",
+    image: "https://res.cloudinary.com/zlxjeaeo/image/upload/v1784911218/ecommerce_products/k8p64lh6vcwc7zttbmc0.jpg",
     bg: "bg-indigo-900",
     text: "text-white",
     align: "right"
