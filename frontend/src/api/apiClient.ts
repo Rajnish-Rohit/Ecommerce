@@ -1,7 +1,7 @@
 import axios from "axios";
 
 // Retrieve the base URL from Vite's env configuration or use a fallback mock luxury domain
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL as string) || "https://ecommerce-cyan-mu-16.vercel.app/api/v1";
+const BASE_URL = (import.meta.env.VITE_API_BASE_URL as string) || "https://nexorabackend-tau.vercel.app/api/v1";
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,

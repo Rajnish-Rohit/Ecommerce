@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'https://ecommerce-cyan-mu-16.vercel.app/api/v1',
+  baseURL: 'https://nexorabackend-tau.vercel.app/api/v1',
   withCredentials: true,
 });
 
